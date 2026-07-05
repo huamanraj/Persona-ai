@@ -2,6 +2,12 @@
 
 Chat with AI personas of **Hitesh Choudhary** (Chai aur Code) and **Piyush Garg** — coding educators who teach in Hinglish. Built with Next.js, the AI SDK, and OpenAI.
 
+| Link | URL |
+|---|---|
+| 🚀 Live Demo | <https://your-deployed-link.vercel.app> |
+| 📦 GitHub Repo | <https://github.com/your-username/persona-ai-next> |
+| 📖 Documentation | <https://your-docs-link> |
+
 The personas respond in authentic Hinglish (Hindi + English), stay in character at all times, and never reveal they are AI. Switch between Hitesh and Piyush to get different teaching styles and advice.
 
 ## Features

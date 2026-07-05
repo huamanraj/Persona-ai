@@ -80,7 +80,9 @@ export const VoiceSelector = ({
 
   const [open, setOpen] = useControllableState({
     defaultProp: defaultOpen,
-    onChange: onOpenChange,
+    onChange: onOpenChange
+      ? (open) => onOpenChange(open, {} as any)
+      : undefined,
     prop: openProp,
   });
 

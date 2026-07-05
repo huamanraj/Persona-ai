@@ -2,6 +2,7 @@
 
 import {
   Attachment,
+  AttachmentData,
   AttachmentPreview,
   AttachmentRemove,
   Attachments,
@@ -42,6 +43,7 @@ import {
 import { SpeechInput } from "@/components/ai-elements/speech-input";
 import { useChat } from "@ai-sdk/react";
 import type { UIMessage } from "ai";
+import { DefaultChatTransport } from "ai";
 import {
   CheckIcon,
   EraserIcon,
@@ -72,7 +74,7 @@ const AttachmentItem = ({
   attachment,
   onRemove,
 }: {
-  attachment: { id: string; name: string; type: string; url: string };
+  attachment: AttachmentData;
   onRemove: (id: string) => void;
 }) => {
   const handleRemove = useCallback(() => {
@@ -80,7 +82,10 @@ const AttachmentItem = ({
   }, [onRemove, attachment.id]);
 
   return (
-    <Attachment data={attachment} onRemove={handleRemove}>
+    <Attachment
+      data={{ ...attachment, mediaType: attachment.type } as AttachmentData}
+      onRemove={handleRemove}
+    >
       <AttachmentPreview />
       <AttachmentRemove />
     </Attachment>
@@ -191,7 +196,7 @@ const Chatbot = () => {
   const currentPersonRef = useRef(selectedPerson);
 
   const { messages, sendMessage, setMessages, status, error, stop } = useChat({
-    api: "/api/chat",
+    transport: new DefaultChatTransport({ api: "/api/chat" }),
   });
 
   useEffect(() => {
